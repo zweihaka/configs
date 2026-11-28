@@ -19,33 +19,20 @@ require('nvim-treesitter').setup {
 require('nvim-treesitter').install {'c', 'asm', 'python', 'bash', 'lua', 'yaml', 'dockerfile'}
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'c', 'python', 'lua', 'bash', 'sh', 'asm', 'lua', 'yaml', 'dockerfile'},
+  pattern = {'c', 'python', 'bash', 'sh', 'asm', 'lua', 'yaml', 'dockerfile'},
   callback = function()
     vim.treesitter.start()
 
     vim.bo.indentexpr = 'v:lua.require\'nvim-treesitter\'.indentexpr()'
 			
 		vim.bo.tabstop = 2
-		vim.bo.shiftwidth = 2
-		vim.bo.softtabstop = 2
+    vim.bo.shiftwidth = 2
+    vim.bo.softtabstop = 2
 		vim.bo.expandtab = true
   end,
 })
 
-local servers = { 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp' }
-for _, lsp in ipairs(servers) do
-    vim.lsp.enable(lsp)
-end
-
-vim.filetype.add({
-    extension = {
-        yml = 'yaml',
-        yaml = 'yaml',
-	asm = 'asm',
-	s = 'asm',
-	S = 'asm',
-    },
-})
+vim.lsp.enable({ 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp' })
 
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>vp", ":Lexplore<CR>")
@@ -86,4 +73,3 @@ vim.opt.completeopt = { 'menuone', 'noselect' }
 vim.o.pumheight = 10
 
 vim.api.nvim_set_hl(0, "Comment", { ctermfg = 8, italic = true })
-
