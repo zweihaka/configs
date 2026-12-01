@@ -6,7 +6,7 @@ vim.pack.add{
     { src = 'https://github.com/lewis6991/gitsigns.nvim' },
 }
 
-vim.opt.guicursor = "i-r-cr:block"
+vim.opt.guicursor = "n-v-sm:block,i-ci-ve-c:ver25"
 
 require('gitsigns').setup()
 
