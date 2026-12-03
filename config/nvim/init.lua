@@ -32,7 +32,7 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
-vim.lsp.enable({ 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp' })
+vim.lsp.enable({ 'yamlls', 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp' })
 
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>vp", ":Lexplore<CR>")
