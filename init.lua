@@ -8,10 +8,10 @@ vim.pack.add{
 
 vim.opt.guicursor = "n-v-sm:block,i-ci-ve-c:ver25"
 
-vim.bo.tabstop = 2
-vim.bo.shiftwidth = 2
-vim.bo.softtabstop = 2		
-vim.bo.expandtab = true
+vim.opt.tabstop = 2
+vim.opt.shiftwidth = 2
+vim.opt.softtabstop = 2
+vim.opt.expandtab = true
 
 require('gitsigns').setup()
 
@@ -21,18 +21,21 @@ require('nvim-treesitter').setup {
   install_dir = vim.fn.stdpath('data') .. '/custom-treesitter',
 }
 
-require('nvim-treesitter').install {'c', 'asm', 'python', 'bash', 'lua', 'yaml', 'dockerfile'}
+require('nvim-treesitter').install {'c', 'asm', 'python', 'bash', 'lua', 'yaml', 'terraform', 'hcl', 'dockerfile'}
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'c', 'python', 'bash', 'sh', 'asm', 'lua', 'yaml', 'dockerfile'},
+  pattern = {'c', 'python', 'bash', 'sh', 'asm', 'lua', 'yaml', 'dockerfile', 'terraform'},
   callback = function()
     vim.treesitter.start()
 
     vim.bo.indentexpr = 'v:lua.require\'nvim-treesitter\'.indentexpr()'
+			
   end,
 })
 
-vim.lsp.enable({ 'yamlls', 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp' })
+vim.lsp.enable({ 'yamlls', 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp', 'terraformls' })
+
+vim.filetype.add({ extension = { tf = 'terraform' } })
 
 vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>vp", ":Lexplore<CR>")
