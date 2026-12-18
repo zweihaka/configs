@@ -1,10 +1,13 @@
 vim.pack.add{
     { src = 'https://github.com/neovim/nvim-lspconfig' },
     { src = 'https://github.com/windwp/nvim-autopairs' },
-    { src = 'https://github.com/junegunn/fzf.vim' },
     { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
     { src = 'https://github.com/lewis6991/gitsigns.nvim' },
 }
+
+vim.g.mapleader = " "
+
+vim.opt.path:append("**") -- For "find" to work recursively
 
 vim.opt.guicursor = "n-v-sm:block,i-ci-ve-c:ver25"
 
@@ -12,11 +15,9 @@ vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.softtabstop = 2
 vim.opt.expandtab = true
-vim.opt.cmdheight = 2
 
-require('gitsigns').setup()
-
-require('nvim-autopairs').setup()
+require('gitsigns').setup() -- Setup gitsigns plugin
+require('nvim-autopairs').setup() -- Setup autopairs plugin
 
 require('nvim-treesitter').setup {
   install_dir = vim.fn.stdpath('data') .. '/custom-treesitter',
@@ -25,7 +26,7 @@ require('nvim-treesitter').setup {
 require('nvim-treesitter').install {'c', 'asm', 'python', 'bash', 'lua', 'yaml', 'terraform', 'hcl', 'dockerfile'}
 
 vim.api.nvim_create_autocmd('FileType', {
-  pattern = {'c', 'python', 'bash', 'sh', 'asm', 'lua', 'yaml', 'dockerfile', 'terraform'},
+  pattern = {'c', 'hcl', 'python', 'bash', 'sh', 'asm', 'lua', 'yaml', 'dockerfile', 'terraform'},
   callback = function()
     vim.treesitter.start()
 
@@ -37,13 +38,6 @@ vim.api.nvim_create_autocmd('FileType', {
 vim.lsp.enable({ 'yamlls', 'clangd', 'pyright', 'bashls', 'dockerls', 'asm_lsp', 'terraformls' })
 
 vim.filetype.add({ extension = { tf = 'terraform' } })
-
-vim.g.mapleader = " "
-vim.keymap.set("n", "<leader>vp", ":Lexplore<CR>")
-vim.keymap.set("n", "<leader>fp", ":Files<CR>") -- Fuzzy current project directory
-vim.keymap.set("n", "<leader>fh", ":Files~<CR>") -- Fuzzy home directory
-vim.keymap.set('n', '<leader>gp', ":Rg<CR>") -- ripgrep current project directory
-vim.keymap.set('n', '<leader>hp', ":Gitsigns preview_hunk<CR>")
 
 vim.keymap.set('i', '<Tab>', function()
     if vim.fn.pumvisible() == 1 then
@@ -59,13 +53,16 @@ vim.keymap.set('i', '<S-Tab>', function()
     return '<S-Tab>'
 end, { expr = true })
 
-vim.g.netrw_banner = 0
-vim.g.netrw_winsize = 25
-vim.g.netrw_altv = 1
-vim.g.netrw_liststyle = 3
-
 vim.keymap.set('n', 'gl', vim.diagnostic.open_float)
+vim.keymap.set('n', '<leader>hp', ":Gitsigns preview_hunk<CR>")
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
+vim.keymap.set('n', '<leader>f', ':find ')
+vim.keymap.set('n', '<leader>g', ':vimgrep //j **<Left><Left><Left><Left><Left>')
+
+vim.api.nvim_create_autocmd('QuickFixCmdPost', {
+  pattern = '[^l]*',
+  command = 'vertical botright cwindow 50',
+})
 
 vim.o.termguicolors = false
 vim.opt.number = true
